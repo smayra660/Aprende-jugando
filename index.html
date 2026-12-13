@@ -1,4 +1,57 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aprende Jugando</title><style>
-body{margin:0;font-family:Arial,sans-serif;background:#fff9ed;color:#344054}header{text-align:center;padding:24px;background:linear-gradient(120deg,#ffe49a,#ffd5e2,#cdeaff)}h1{margin:0;font-size:2.4rem}main{max-width:850px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{border:0;border-radius:22px;padding:16px;min-height:135px;font-size:1.2rem;font-weight:bold;background:#ffe49a}.card:nth-child(2){background:#c9f2d4}.card:nth-child(3){background:#e4d2ff}.card:nth-child(4){background:#ffb7c9}.card span{display:block;font-size:3rem}.panel{margin-top:18px;background:white;border-radius:22px;padding:20px;text-align:center}#picture{font-size:4rem}#question{font-size:1.4rem;font-weight:bold}.answers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.answers button,.tools button{padding:13px 17px;border:0;border-radius:15px;background:#bde6ff;font-size:1.1rem;font-weight:bold}#feedback{min-height:30px;font-weight:bold;font-size:1.2rem}.tools{margin-top:12px}@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}</style></head><body><header><h1>🌈 Aprende Jugando</h1><b>¡Descubre, aprende y diviértete!</b></header><main><p style="text-align:center">Juegos con dibujos y voz para niñas y niños de 3 a 5 años.</p><div class="grid"><button class="card" onclick="start('colores')"><span>🎨</span>Colores</button><button class="card" onclick="start('numeros')"><span>🔢</span>Números</button><button class="card" onclick="start('letras')"><span>🔤</span>Letras</button><button class="card" onclick="start('animales')"><span>🐾</span>Animales</button></div><section class="panel"><div id="topic">Elige una actividad</div><div id="picture">🦋🌼🐥</div><div id="question">⭐ ¡Tú puedes!</div><div class="answers" id="answers"></div><div id="feedback"></div><div class="tools"><button onclick="sayCurrent()">🔊 Escuchar pregunta</button><button onclick="say('¡Eres genial! Sigue aprendiendo y jugando.')">👏 Escuchar ánimo</button></div></section></main><script>
-const sets={colores:[{q:'¿Cuál es el color del sol?',a:['Amarillo','Azul','Verde'],ok:'Amarillo',e:'☀️'},{q:'¿De qué color suele ser una fresa?',a:['Morado','Rojo','Azul'],ok:'Rojo',e:'🍓'},{q:'¿Cuál es el color del cielo despejado?',a:['Verde','Azul','Naranja'],ok:'Azul',e:'🌤️'}],numeros:[{q:'¿Cuánto es 1 + 1?',a:['1','2','3'],ok:'2',e:'🐥'},{q:'¿Qué número viene después del 2?',a:['1','3','5'],ok:'3',e:'🧸'},{q:'Cuenta: ⭐ ⭐ ⭐',a:['2','3','4'],ok:'3',e:'⭐'}],letras:[{q:'¿Con qué letra empieza AVIÓN?',a:['A','M','P'],ok:'A',e:'✈️'},{q:'¿Con qué letra empieza OSO?',a:['S','O','L'],ok:'O',e:'🐻'},{q:'¿Cuál es la primera letra del abecedario?',a:['B','C','A'],ok:'A',e:'🔤'}],animales:[{q:'¿Qué animal dice MIAU?',a:['Perro','Gato','Vaca'],ok:'Gato',e:'🐱'},{q:'¿Qué animal tiene una trompa larga?',a:['Elefante','Pato','Conejo'],ok:'Elefante',e:'🐘'},{q:'¿Qué animal da leche?',a:['León','Vaca','Pez'],ok:'Vaca',e:'🐮'}]};
-let current=[],i=0,topic='';function say(t){if(!('speechSynthesis'in window)){alert('La voz no está disponible en este navegador.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='es-US';u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u)}function sayCurrent(){if(current.length)say(current[i].q)}function start(t){topic=t;current=sets[t];i=0;document.getElementById('topic').textContent='Actividad: '+t;show()}function show(){let x=current[i];document.getElementById('picture').textContent=x.e;document.getElementById('question').textContent=x.q;document.getElementById('feedback').textContent='';let box=document.getElementById('answers');box.innerHTML='';x.a.forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>check(a);box.appendChild(b)});say(x.q)}function check(a){let f=document.getElementById('feedback');if(a===current[i].ok){f.textContent='¡Muy bien! 🎉 ⭐';say('¡Muy bien! Excelente trabajo');setTimeout(()=>{i++;if(i<current.length)show();else{document.getElementById('picture').textContent='🏆🌟🎈';document.getElementById('question').textContent='¡Terminaste! Eres genial';document.getElementById('answers').innerHTML='<button onclick="start(topic)">Jugar otra vez</button>';f.textContent='¡Ganaste muchas estrellas!';say('¡Terminaste! Eres genial');}},1000)}else{f.textContent='¡Inténtalo otra vez! Tú puedes 💛';say('Inténtalo otra vez. Tú puedes.')}}</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#29b6e6">
+<title>Aprende Jugando</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#eafaff;color:#24324b}
+header{background:white;text-align:center;padding:12px;box-shadow:0 3px 12px #0001}
+header img{display:block;width:min(100%,850px);height:auto;margin:auto;border-radius:20px}
+main{max-width:950px;margin:auto;padding:18px}h2{text-align:center;color:#33416b}
+.welcome{text-align:center;font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+button{font:inherit;border:0;border-radius:18px;padding:16px 12px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #0002}
+button:active{transform:translateY(3px)}.menu button{font-size:1.1rem;min-height:100px;background:#fff0bd;color:#26334d}
+.menu button:nth-child(4n+2){background:#e5ddff}.menu button:nth-child(4n+3){background:#d8f8d5}.menu button:nth-child(4n){background:#ffe0ed}
+.emoji{display:block;font-size:2.3rem;margin-bottom:5px}.panel{background:white;border-radius:22px;padding:18px;margin-top:18px;box-shadow:0 5px 18px #2342}
+.panel[hidden]{display:none}.prompt{text-align:center;font-size:1.3rem;font-weight:750}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:15px 0}
+.choices button{background:#e8f5ff;font-size:1.2rem;min-height:75px}.action{background:#20b8e8;color:white;margin:6px}.back{background:#e9e9f5;color:#26334d}
+.feedback{text-align:center;font-size:1.2rem;font-weight:800;min-height:2em;color:#198b45}.score{text-align:center;font-weight:800;color:#7650cb}
+.big{font-size:4rem;text-align:center;margin:15px}footer{text-align:center;padding:25px;color:#53627a}
+</style></head>
+<body>
+<header><img src="assets/portada-aprende-jugando.png" alt="Portada Aprende Jugando"></header>
+<main><p class="welcome">¡Hola, pequeño explorador! 🌈 Aprende jugando, escucha y diviértete.</p>
+<div class="score" id="score">⭐ Estrellas: 0</div>
+<section class="grid menu" aria-label="Actividades">
+<button data-kind="colores"><span class="emoji">🎨</span>Colores</button>
+<button data-kind="numeros"><span class="emoji">🔢</span>Números</button>
+<button data-kind="letras"><span class="emoji">🔤</span>Letras</button>
+<button data-kind="animales"><span class="emoji">🐯</span>Animales</button>
+<button data-kind="juegos"><span class="emoji">🎮</span>Juegos</button>
+<button data-kind="actividades"><span class="emoji">🧩</span>Actividades</button>
+<button data-kind="premios"><span class="emoji">🏆</span>Premios</button></section>
+<section class="panel" id="panel" hidden><h2 id="heading">¡Vamos a aprender!</h2><div id="content"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div><div style="text-align:center"><button class="back" id="back">⬅ Volver al menú</button></div></section></main>
+<footer>Aprender también puede ser divertido 💛</footer>
+<script>
+const $=s=>document.querySelector(s);let stars=Number(localStorage.getItem('aj-stars')||0),round=0,current='';
+const data={
+colores:[['¿Cuál es el color rojo?','🔴','🔵','🟡'],['¿Cuál es el color azul?','🔵','🟢','🔴'],['¿Cuál es el color amarillo?','🟡','🔴','🟣']],
+numeros:[['¿Dónde está el número 1?','1️⃣','3️⃣','2️⃣'],['¿Dónde está el número 2?','2️⃣','1️⃣','4️⃣'],['¿Dónde está el número 3?','3️⃣','2️⃣','1️⃣']],
+letras:[['¿Dónde está la letra A?','A','M','S'],['¿Dónde está la letra B?','B','A','C'],['¿Dónde está la letra C?','C','D','B']],
+animales:[['¿Qué animal hace miau?','🐱','🐶','🐮'],['¿Qué animal dice guau?','🐶','🐱','🐸'],['¿Qué animal da leche?','🐮','🦁','🐟']]};
+function update(){$('#score').textContent='⭐ Estrellas: '+stars}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;speechSynthesis.speak(u)}}
+function panel(t,h){$('#heading').textContent=t;$('#content').innerHTML=h;$('#feedback').textContent='';$('#panel').hidden=false;$('#panel').scrollIntoView({behavior:'smooth'})}
+function quiz(k){current=k;round=0;question()}
+function question(){let q=data[current][round%data[current].length],opts=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);
+panel(({colores:'🎨 Colores',numeros:'🔢 Números',letras:'🔤 Letras',animales:'🐾 Animales'})[current],`<p class="prompt">${q[0]}</p><div class="choices">${opts.map(x=>`<button class="answer">${x}</button>`).join('')}</div><div style="text-align:center"><button class="action" id="hear">🔊 Escuchar</button></div>`);
+$('#hear').onclick=()=>speak(q[0]);document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(b.textContent===q[1]){stars++;localStorage.setItem('aj-stars',stars);update();$('#feedback').textContent='¡Muy bien! ⭐ ¡Lo lograste!';speak('Muy bien. Lo lograste.');round++;setTimeout(question,1300)}else{$('#feedback').textContent='¡Inténtalo otra vez! 💛';speak('Inténtalo otra vez')}});speak(q[0])}
+function open(k){if(data[k])return quiz(k);
+if(k==='juegos'){panel('🎮 Juego de memoria','<p class="prompt">Encuentra dos dibujos iguales.</p><div class="choices" id="memory"></div>');let vals=['🐸','🐸','🐻','🐻','🐱','🐱'].sort(()=>Math.random()-.5),first=null,lock=false;$('#memory').innerHTML=vals.map(v=>`<button data-v="${v}">❔</button>`).join('');document.querySelectorAll('#memory button').forEach(b=>b.onclick=()=>{if(lock||b.textContent!=='❔')return;b.textContent=b.dataset.v;if(!first){first=b;return}if(first.dataset.v===b.dataset.v){stars++;localStorage.setItem('aj-stars',stars);update();$('#feedback').textContent='¡Pareja encontrada! ⭐';first=null}else{lock=true;setTimeout(()=>{first.textContent='❔';b.textContent='❔';first=null;lock=false},700)}});return}
+if(k==='actividades'){panel('🧩 Actividades divertidas','<p class="prompt">Cuenta las manzanas. ¿Cuántas hay?</p><div class="big">🍎 🍎 🍎</div><div class="choices"><button class="count">2</button><button class="count">3</button><button class="count">4</button></div>');document.querySelectorAll('.count').forEach(b=>b.onclick=()=>{if(b.textContent==='3'){stars++;localStorage.setItem('aj-stars',stars);update();$('#feedback').textContent='¡Excelente! ⭐';speak('Excelente, hay tres manzanas')}else $('#feedback').textContent='Cuenta otra vez. ¡Tú puedes!'});return}
+if(k==='premios'){panel('🏆 Mis premios',`<div class="big">🏆 ⭐ 🏅</div><p class="prompt">Has conseguido ${stars} estrellas. ¡Sigue aprendiendo!</p><div style="text-align:center"><button class="action" id="say">🔊 Escuchar felicitación</button></div>`);$('#say').onclick=()=>speak('¡Felicidades! Sigue aprendiendo y divirtiéndote')}}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>open(b.dataset.kind));$('#back').onclick=()=>$('#panel').hidden=true;update();
+</script></body></html>
